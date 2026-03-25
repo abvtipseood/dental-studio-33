@@ -1,0 +1,51 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@500;600;700;800;900&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-montserrat: "Montserrat", sans-serif;
+  --color-dental-light: #eaf6ff;
+  --color-dental-blue: #2a7fff;
+  --color-dental-dark: #004d99;
+}
+
+body {
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: #ffffff;
+  color: #1f2937;
+}
+
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+@layer utilities {
+  .hide-scrollbar {
+    -ms-overflow-style: none;  /* IE and Edge */
+    scrollbar-width: none;  /* Firefox */
+  }
+  .hide-scrollbar::-webkit-scrollbar {
+    display: none; /* Chrome, Safari and Opera */
+  }
+  .animate-pulse-5s {
+    animation: pulse-5s 5s infinite;
+  }
+}
+
+@keyframes pulse-5s {
+  0%, 80%, 100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(42, 127, 255, 0.7);
+  }
+  85% {
+    transform: scale(1.1);
+    box-shadow: 0 0 0 15px rgba(42, 127, 255, 0);
+  }
+  90% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(42, 127, 255, 0);
+  }
+}
